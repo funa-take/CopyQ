@@ -1,3 +1,10 @@
+copyq (7.1.0+marco1) unstable; urgency=medium
+
+  * Fix automatic paste failing on Marco/Metacity (focus-stealing prevention).
+    See: https://github.com/funa-take/CopyQ/tree/fix/marco-focus-stealing-paste
+
+ -- funa-take <funatake@gmail.com>  Sat, 08 Aug 2026 12:00:00 +0900
+
 copyq (3.0.3~debian) unstable; urgency=medium
 
   * New upstream release.
