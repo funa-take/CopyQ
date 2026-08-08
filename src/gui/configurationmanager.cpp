@@ -276,6 +276,7 @@ void ConfigurationManager::initOptions()
     bind<Config::activate_closes>(m_tabHistory->checkBoxActivateCloses);
     bind<Config::activate_focuses>(m_tabHistory->checkBoxActivateFocuses);
     bind<Config::activate_pastes>(m_tabHistory->checkBoxActivatePastes);
+    bind<Config::activate_raises>(m_tabHistory->checkBoxActivateRaises);
 
     bind<Config::tray_items>(m_tabTray->spinBoxTrayItems);
     bind<Config::tray_item_paste>(m_tabTray->checkBoxPasteMenuItem);

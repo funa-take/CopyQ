@@ -246,6 +246,19 @@ struct activate_pastes : Config<bool> {
     static Value defaultValue() { return true; }
 };
 
+struct activate_raises : Config<bool> {
+    static QString name() { return "activate_raises"; }
+    static Value defaultValue() { return false; }
+    static const char *description() {
+        return "Explicitly raise/focus target window before pasting to it. "
+               "Disable this if pasting silently fails (window stops "
+               "accepting keyboard input until manually reactivated) - some "
+               "window managers with strict focus-stealing prevention (e.g. "
+               "Marco/Metacity) can ignore this request; leaving it disabled "
+               "lets the window manager restore focus on its own instead.";
+    }
+};
+
 struct tray_items : Config<int> {
     static QString name() { return "tray_items"; }
     static Value defaultValue() { return 5; }

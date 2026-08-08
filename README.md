@@ -19,6 +19,11 @@ installation, configuration, and general usage, see the upstream
   paste key is no longer silently dropped when that focus restoration isn't
   detected in time.
   See branch [`fix/marco-focus-stealing-paste`](https://github.com/funa-take/CopyQ/tree/fix/marco-focus-stealing-paste).
+  The explicit raise before pasting is now controlled by a new
+  **Preferences > History > "Raise target window before pasting"** option
+  (`activate_raises`, disabled by default) instead of being removed
+  outright, so it can be re-enabled if needed on window managers that don't
+  have this issue.
 - Forced an explicit repaint when showing the main window to avoid stale
   window content being visible after remapping.
 

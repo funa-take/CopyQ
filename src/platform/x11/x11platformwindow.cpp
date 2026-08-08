@@ -297,14 +297,22 @@ void X11PlatformWindow::sendKeyPress(int modifier, int key, const AppConfig &con
 {
     Q_ASSERT( isValid() );
 
-    // EXPERIMENTAL: don't call raise() here (it can race with the window
-    // manager's own focus-on-unmap handling and end up focusing nothing).
-    // Just wait longer for the window manager to naturally restore focus,
-    // and send the key regardless of the outcome instead of giving up.
     if ( !waitForFocus(config.option<Config::window_wait_before_raise_ms>()) ) {
-        const int extraWaitMs = config.option<Config::window_wait_raised_ms>();
-        if ( !waitForFocus(extraWaitMs) ) {
-            COPYQ_LOG( QString("Window \"%1\" did not regain focus naturally; sending key anyway").arg(getTitle()) );
+        if ( config.option<Config::activate_raises>() ) {
+            raise();
+            if ( !waitForFocus(config.option<Config::window_wait_raised_ms>()) ) {
+                COPYQ_LOG( QString("Failed to focus window \"%1\"").arg(getTitle()) );
+                return;
+            }
+        } else {
+            // Don't call raise() here (it can race with the window manager's
+            // own focus-on-unmap handling and end up focusing nothing on WMs
+            // with strict focus-stealing prevention). Just wait longer for
+            // the window manager to naturally restore focus, and send the
+            // key regardless of the outcome instead of giving up.
+            if ( !waitForFocus(config.option<Config::window_wait_raised_ms>()) ) {
+                COPYQ_LOG( QString("Window \"%1\" did not regain focus naturally; sending key anyway").arg(getTitle()) );
+            }
         }
     }
 

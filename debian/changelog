@@ -1,3 +1,13 @@
+copyq (7.1.0+marco2) unstable; urgency=medium
+
+  * Add "Raise target window before pasting" option (activate_raises,
+    Preferences > History) to control the Marco/Metacity focus-stealing fix
+    instead of it always being on. Disabled by default.
+  * Add GitHub Actions workflow to build and publish .deb releases on
+    version tags.
+
+ -- funa-take <funatake@gmail.com>  Sat, 08 Aug 2026 13:00:00 +0900
+
 copyq (7.1.0+marco1) unstable; urgency=medium
 
   * Fix automatic paste failing on Marco/Metacity (focus-stealing prevention).

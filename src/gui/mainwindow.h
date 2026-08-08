@@ -55,7 +55,8 @@ enum ItemActivationCommand {
     ActivateNoCommand = 0x0,
     ActivateCloses = 0x1,
     ActivateFocuses = 0x2,
-    ActivatePastes = 0x4
+    ActivatePastes = 0x4,
+    ActivateRaises = 0x8
 };
 
 enum class ImportOptions {
@@ -69,6 +70,7 @@ struct MainWindowOptions {
     bool activateCloses() const { return itemActivationCommands & ActivateCloses; }
     bool activateFocuses() const { return itemActivationCommands & ActivateFocuses; }
     bool activatePastes() const { return itemActivationCommands & ActivatePastes; }
+    bool activateRaises() const { return itemActivationCommands & ActivateRaises; }
 
     bool confirmExit = true;
     bool viMode = false;

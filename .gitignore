@@ -62,3 +62,10 @@ CMakeLists.txt.user*
 # Files for utils/launchpad/build.sh
 .gitconfig
 launchpad.key
+/obj-*/
+/debian/copyq/
+/debian/.debhelper/
+/debian/*.debhelper.log
+/debian/*.substvars
+/debian/files
+/debian/debhelper-build-stamp

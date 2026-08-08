@@ -2697,6 +2697,8 @@ void MainWindow::loadSettings(QSettings &settings, AppConfig *appConfig)
         m_options.itemActivationCommands |= ActivateFocuses;
     if ( appConfig->option<Config::activate_pastes>() )
         m_options.itemActivationCommands |= ActivatePastes;
+    if ( appConfig->option<Config::activate_raises>() )
+        m_options.itemActivationCommands |= ActivateRaises;
 
     m_options.trayItems = appConfig->option<Config::tray_items>();
     m_options.trayItemPaste = appConfig->option<Config::tray_item_paste>();
@@ -3283,7 +3285,14 @@ void MainWindow::activateCurrentItemHelper()
     // Perform custom actions on item activation.
     PlatformWindowPtr lastWindow = m_windowForMainPaste;
     const bool paste = lastWindow && m_options.activatePastes() && canPaste();
-    const bool activateWindow = paste || (lastWindow && m_options.activateFocuses());
+    // When pasting, whether to raise the window is controlled solely by
+    // activate_raises (activate_focuses only applies when not pasting, e.g.
+    // if activate_pastes is disabled but focusing the window is still
+    // wanted) - otherwise activate_focuses being on by default would always
+    // force a raise() even with activate_raises disabled.
+    const bool activateWindow = paste
+        ? m_options.activateRaises()
+        : (lastWindow && m_options.activateFocuses());
 
     // Copy current item or selection to clipboard.
     // While clipboard is being set (in separate process)
@@ -3293,10 +3302,13 @@ void MainWindow::activateCurrentItemHelper()
     if ( m_options.activateCloses() )
         hideWindow();
 
-    // EXPERIMENTAL: skip explicit raise() when pasting; rely on the window
-    // manager to naturally restore focus to the previous window after this
-    // window is hidden/closed above.
-    if (activateWindow && !paste)
+    // Explicitly raising/focusing the target window before pasting is
+    // opt-in (see activate_raises): on window managers with strict
+    // focus-stealing prevention (e.g. Marco/Metacity) this request can be
+    // silently ignored, leaving the window unfocused. By default, rely on
+    // the window manager to restore focus to the previous window on its
+    // own after this window is hidden/closed above.
+    if (activateWindow)
         lastWindow->raise();
 
     enterBrowseMode();

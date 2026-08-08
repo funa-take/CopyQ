@@ -277,6 +277,16 @@ Use Item Preview to display whole items.</string>
            </property>
           </widget>
          </item>
+         <item>
+          <widget class="QCheckBox" name="checkBoxActivateRaises">
+           <property name="toolTip">
+            <string>Explicitly raise/focus target window before pasting to it. Disable this if pasting silently fails and the window stops accepting keyboard input until manually reactivated (can happen with window managers with strict focus-stealing prevention, e.g. Marco/Metacity) - the window manager will restore focus on its own instead.</string>
+           </property>
+           <property name="text">
+            <string>Ra&amp;ise target window before pasting</string>
+           </property>
+          </widget>
+         </item>
         </layout>
        </widget>
       </item>
@@ -324,6 +334,7 @@ Use Item Preview to display whole items.</string>
   <tabstop>checkBoxActivateCloses</tabstop>
   <tabstop>checkBoxActivateFocuses</tabstop>
   <tabstop>checkBoxActivatePastes</tabstop>
+  <tabstop>checkBoxActivateRaises</tabstop>
  </tabstops>
  <resources/>
  <connections/>
