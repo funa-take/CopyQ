@@ -11,4 +11,5 @@ class X11Info {
 public:
     static bool isPlatformX11();
     static Display *display();
+    static unsigned long timestamp();
 };

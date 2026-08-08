@@ -236,7 +236,7 @@ void X11PlatformWindow::raise()
     e.xclient.message_type = XInternAtom(display, "_NET_ACTIVE_WINDOW", False);
     e.xclient.format = 32;
     e.xclient.data.l[0] = 2;
-    e.xclient.data.l[1] = CurrentTime;
+    e.xclient.data.l[1] = X11Info::timestamp();
     e.xclient.data.l[2] = 0;
     e.xclient.data.l[3] = 0;
     e.xclient.data.l[4] = 0;
@@ -250,7 +250,7 @@ void X11PlatformWindow::raise()
                    &e);
         XSync(display, False);
         XRaiseWindow(display, m_window);
-        XSetInputFocus(display, m_window, RevertToPointerRoot, CurrentTime);
+        XSetInputFocus(display, m_window, RevertToPointerRoot, X11Info::timestamp());
         XSync(display, False);
     }
 }
@@ -297,11 +297,14 @@ void X11PlatformWindow::sendKeyPress(int modifier, int key, const AppConfig &con
 {
     Q_ASSERT( isValid() );
 
+    // EXPERIMENTAL: don't call raise() here (it can race with the window
+    // manager's own focus-on-unmap handling and end up focusing nothing).
+    // Just wait longer for the window manager to naturally restore focus,
+    // and send the key regardless of the outcome instead of giving up.
     if ( !waitForFocus(config.option<Config::window_wait_before_raise_ms>()) ) {
-        raise();
-        if ( !waitForFocus(config.option<Config::window_wait_raised_ms>()) ) {
-            COPYQ_LOG( QString("Failed to focus window \"%1\"").arg(getTitle()) );
-            return;
+        const int extraWaitMs = config.option<Config::window_wait_raised_ms>();
+        if ( !waitForFocus(extraWaitMs) ) {
+            COPYQ_LOG( QString("Window \"%1\" did not regain focus naturally; sending key anyway").arg(getTitle()) );
         }
     }
 

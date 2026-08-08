@@ -21,3 +21,11 @@ Display *X11Info::display()
 {
     return QX11Info::display();
 }
+
+unsigned long X11Info::timestamp()
+{
+    // Use the timestamp of the last X event processed by Qt instead of CurrentTime (0).
+    // Focus-stealing prevention in some window managers (e.g. Marco/Metacity) silently
+    // ignores focus requests carrying an untrusted CurrentTime timestamp.
+    return QX11Info::appTime();
+}

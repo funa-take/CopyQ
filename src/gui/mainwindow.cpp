@@ -2776,6 +2776,9 @@ void MainWindow::showWindow()
         showNormal();
     raise();
     activateWindow();
+    // Force an immediate full repaint to avoid stale backing-store content
+    // being shown after the window is remapped.
+    repaint();
 
     auto c = browser();
     if (c) {
@@ -3290,7 +3293,10 @@ void MainWindow::activateCurrentItemHelper()
     if ( m_options.activateCloses() )
         hideWindow();
 
-    if (activateWindow)
+    // EXPERIMENTAL: skip explicit raise() when pasting; rely on the window
+    // manager to naturally restore focus to the previous window after this
+    // window is hidden/closed above.
+    if (activateWindow && !paste)
         lastWindow->raise();
 
     enterBrowseMode();
