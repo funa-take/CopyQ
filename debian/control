@@ -26,6 +26,8 @@ Vcs-Git: https://github.com/hluk/CopyQ.git
 
 Package: copyq
 Architecture: any
+Replaces: copyq-plugins (<< 7.1.0+marco3)
+Breaks: copyq-plugins (<< 7.1.0+marco3)
 Depends:
  libqt5svg5,
  ${misc:Depends},

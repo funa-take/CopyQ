@@ -1,3 +1,12 @@
+copyq (7.1.0+marco3) unstable; urgency=medium
+
+  * Add Replaces/Breaks against copyq-plugins to the copyq package, so
+    installing this .deb on a system with the distro's split
+    copyq/copyq-plugins packages no longer fails with a file-overwrite
+    conflict (e.g. libitemencrypted.so).
+
+ -- funa-take <funatake@gmail.com>  Sat, 08 Aug 2026 14:00:00 +0900
+
 copyq (7.1.0+marco2) unstable; urgency=medium
 
   * Add "Raise target window before pasting" option (activate_raises,
